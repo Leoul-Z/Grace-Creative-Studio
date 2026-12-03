@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function GraceCreativeStudio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -8,6 +8,54 @@ function GraceCreativeStudio() {
   const [activeWorkTab, setActiveWorkTab] = useState("websites");
   const [scrollY, setScrollY] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const isProgrammaticScroll = useRef(false);
+
+  const smoothScrollTo = (e, href, workTabId) => {
+    if (!href?.startsWith("#")) return;
+    e.preventDefault();
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+
+    if (workTabId) {
+      setActiveWorkTab(workTabId);
+    }
+    setMobileMenuOpen(false);
+
+    const prefersReduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const targetY =
+      target.getBoundingClientRect().top + window.scrollY - 16;
+
+    if (prefersReduced) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+
+    isProgrammaticScroll.current = true;
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    const duration = Math.min(380, Math.max(220, Math.abs(distance) * 0.18));
+    const startTime = performance.now();
+
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      window.scrollTo({
+        top: startY + distance * easeOutCubic(progress),
+        behavior: "auto",
+      });
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        isProgrammaticScroll.current = false;
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
   const [introState, setIntroState] = useState(() => {
     if (
       typeof window !== "undefined" &&
@@ -37,18 +85,20 @@ function GraceCreativeStudio() {
       setScrollY(y);
       setScrollProgress(docHeight > 0 ? (y / docHeight) * 100 : 0);
 
-      const sections = [
-        ["video", "work-video"],
-        ["graphics", "work-graphics"],
-        ["websites", "work-websites"],
-      ];
-      for (const [id, elId] of sections) {
-        const el = document.getElementById(elId);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= window.innerHeight * 0.45) {
-            setActiveWorkTab(id);
-            break;
+      if (!isProgrammaticScroll.current) {
+        const sections = [
+          ["video", "work-video"],
+          ["graphics", "work-graphics"],
+          ["websites", "work-websites"],
+        ];
+        for (const [id, elId] of sections) {
+          const el = document.getElementById(elId);
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= window.innerHeight * 0.45) {
+              setActiveWorkTab(id);
+              break;
+            }
           }
         }
       }
@@ -136,40 +186,27 @@ function GraceCreativeStudio() {
             </div>
           </div>
           <nav className="flex items-center gap-8 mobile:hidden">
-            <a
-              href="#services"
-              className="font-['Poppins'] text-[14px] font-[500] leading-[21px] text-[#1a3530] transition-colors hover:text-[#8A5E1E]"
-            >
-              Services
-            </a>
-            <a
-              href="#work"
-              className="font-['Poppins'] text-[14px] font-[500] leading-[21px] text-[#1a3530] transition-colors hover:text-[#8A5E1E]"
-            >
-              Work
-            </a>
-            <a
-              href="#process"
-              className="font-['Poppins'] text-[14px] font-[500] leading-[21px] text-[#1a3530] transition-colors hover:text-[#8A5E1E]"
-            >
-              Process
-            </a>
-            <a
-              href="#team"
-              className="font-['Poppins'] text-[14px] font-[500] leading-[21px] text-[#1a3530] transition-colors hover:text-[#8A5E1E]"
-            >
-              Team
-            </a>
-            <a
-              href="#pricing"
-              className="font-['Poppins'] text-[14px] font-[500] leading-[21px] text-[#1a3530] transition-colors hover:text-[#8A5E1E]"
-            >
-              Pricing
-            </a>
+            {[
+              ["Services", "#services"],
+              ["Work", "#work"],
+              ["Process", "#process"],
+              ["Team", "#team"],
+              ["Pricing", "#pricing"],
+            ].map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                onClick={(e) => smoothScrollTo(e, href)}
+                className="font-['Poppins'] text-[14px] font-[500] leading-[21px] text-[#1a3530] transition-colors hover:text-[#8A5E1E]"
+              >
+                {label}
+              </a>
+            ))}
           </nav>
           <div className="flex items-center gap-3">
             <a
               href="#contact"
+              onClick={(e) => smoothScrollTo(e, "#contact")}
               className="group flex items-center gap-2 rounded-[9999px] bg-[#1a3530] px-5 py-3 transition-colors hover:bg-[#244A43] mobile:hidden"
             >
               <span className="font-['Poppins'] text-[14px] font-[600] leading-[21px] text-[#f3ede2]">
@@ -203,7 +240,7 @@ function GraceCreativeStudio() {
               <a
                 key={label}
                 href={href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => smoothScrollTo(e, href)}
                 className="font-['Poppins'] text-[15px] font-[500] text-[#f3ede2] py-1.5 border-b border-[#2c4e47] last:border-none"
               >
                 {label}
@@ -211,7 +248,7 @@ function GraceCreativeStudio() {
             ))}
             <a
               href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => smoothScrollTo(e, "#contact")}
               className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#e3c38e] px-5 py-3 font-['Poppins'] text-[14px] font-[600] text-[#1a3530]"
             >
               <span>Book a call</span>
@@ -238,6 +275,7 @@ function GraceCreativeStudio() {
           <div className="animate-hero-4 flex flex-wrap items-center gap-3 relative z-10">
             <a
               href="#work"
+              onClick={(e) => smoothScrollTo(e, "#work")}
               className="group flex items-center gap-3 rounded-[9999px] bg-[#e3c38e] px-6 py-4 transition-colors hover:bg-[#EDD3A6]"
             >
               <span className="font-['Poppins'] text-[15px] font-[600] leading-[22.5px] text-[#1a3530]">
@@ -249,6 +287,7 @@ function GraceCreativeStudio() {
             </a>
             <a
               href="#pricing"
+              onClick={(e) => smoothScrollTo(e, "#pricing")}
               className="flex items-center rounded-[9999px] border border-solid border-[#e3c38e] px-6 py-4 transition-colors hover:bg-[#244A43]"
             >
               <span className="font-['Poppins'] text-[15px] font-[500] leading-[22.5px] text-[#f3ede2]">
@@ -426,9 +465,9 @@ function GraceCreativeStudio() {
                 <a
                   key={tab.id}
                   href={tab.href}
-                  onClick={() => setActiveWorkTab(tab.id)}
-                  className={`flex items-center gap-2 rounded-[9999px] px-5 py-3 transition-colors ${
-                    isActive ? "bg-[#e3c38e]" : "hover:bg-[#2E5A52]"
+                  onClick={(e) => smoothScrollTo(e, tab.href, tab.id)}
+                  className={`flex items-center gap-2 rounded-[9999px] px-5 py-3 transition-all duration-300 ${
+                    isActive ? "bg-[#e3c38e] shadow-sm scale-[1.02]" : "hover:bg-[#2E5A52]"
                   }`}
                 >
                   <span
