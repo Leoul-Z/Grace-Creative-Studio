@@ -67,6 +67,34 @@ body,
   }
 }
 
+@keyframes emblemFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-14px) scale(1.09) rotate(3deg);
+  }
+}
+
+@keyframes emblemGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(26, 53, 48, 0.35), 0 12px 28px rgba(26, 53, 48, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(26, 53, 48, 0), 0 20px 36px rgba(26, 53, 48, 0.35);
+  }
+}
+
+.animate-emblem-float {
+  animation: emblemFloat 2.6s ease-in-out infinite;
+}
+
+.animate-emblem-glow {
+  animation: emblemGlow 2.6s ease-in-out infinite;
+}
+
 .animate-spin-slow {
   animation: spinSlow 2.4s linear infinite;
 }
@@ -104,6 +132,8 @@ body,
   html {
     scroll-behavior: auto;
   }
+  .animate-emblem-float,
+  .animate-emblem-glow,
   .animate-float-slow,
   .animate-hero-1,
   .animate-hero-2,
