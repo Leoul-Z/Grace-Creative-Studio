@@ -194,116 +194,154 @@ function GraceCreativeStudio() {
             <button
               type="button"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="hidden mobile:flex h-10 w-10 items-center justify-center rounded-full bg-[#1a3530] text-[#e3c38e] transition-colors hover:bg-[#244a43]"
+              className={`hidden mobile:flex h-10 w-10 flex-col items-center justify-center gap-[4px] rounded-full bg-[#1a3530] transition-all duration-300 hover:bg-[#244a43] active:scale-90 ${
+                mobileMenuOpen ? "ring-2 ring-[#e3c38e]/50" : ""
+              }`}
             >
-              <span className="text-[16px] leading-none">
-                {mobileMenuOpen ? "✕" : "☰"}
-              </span>
+              <span
+                className={`h-[2px] w-4 rounded-full bg-[#e3c38e] transition-all duration-300 ease-out ${
+                  mobileMenuOpen ? "translate-y-[6px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`h-[2px] w-4 rounded-full bg-[#e3c38e] transition-all duration-200 ease-out ${
+                  mobileMenuOpen ? "opacity-0 scale-x-0" : "opacity-100 scale-x-100"
+                }`}
+              />
+              <span
+                className={`h-[2px] w-4 rounded-full bg-[#e3c38e] transition-all duration-300 ease-out ${
+                  mobileMenuOpen ? "-translate-y-[6px] -rotate-45" : ""
+                }`}
+              />
             </button>
           </div>
         </div>
-        {mobileMenuOpen && (
-          <nav className="hidden mobile:flex flex-col gap-3 mt-4 rounded-2xl bg-[#1a3530] p-5 animate-modal-pop">
-            {[
-              ["Services", "#services"],
-              ["Work", "#work"],
-              ["Process", "#process"],
-              ["Team", "#team"],
-              ["Pricing", "#pricing"],
-            ].map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                onClick={(e) => smoothScrollTo(e, href)}
-                className="font-['Poppins'] text-[15px] font-[500] text-[#f3ede2] py-1.5 border-b border-[#2c4e47] last:border-none"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-        )}
+        <div
+          className={`hidden mobile:grid transition-[grid-template-rows,opacity,transform,margin] duration-300 ease-out ${
+            mobileMenuOpen
+              ? "grid-rows-[1fr] opacity-100 mt-4 translate-y-0"
+              : "grid-rows-[0fr] opacity-0 mt-0 -translate-y-2 pointer-events-none"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <nav
+              aria-hidden={!mobileMenuOpen}
+              className="flex flex-col gap-1 rounded-tl-[28px] rounded-br-[28px] rounded-tr-[12px] rounded-bl-[12px] border border-solid border-[#3b5c55] bg-[#1a3530] p-5 shadow-xl"
+            >
+              {[
+                ["01", "Services", "#services"],
+                ["02", "Work", "#work"],
+                ["03", "Process", "#process"],
+                ["04", "Team", "#team"],
+                ["05", "Pricing", "#pricing"],
+              ].map(([num, label, href], idx) => (
+                <a
+                  key={label}
+                  href={href}
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  onClick={(e) => smoothScrollTo(e, href)}
+                  style={{
+                    transitionDelay: mobileMenuOpen ? `${idx * 45}ms` : "0ms",
+                  }}
+                  className={`group flex items-center justify-between border-b border-solid border-[#2c4e47] py-3 last:border-none transition-all duration-300 ease-out ${
+                    mobileMenuOpen
+                      ? "opacity-100 translate-x-0"
+                      : "opacity-0 -translate-x-3"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="font-['Poppins'] text-[11px] font-[600] tracking-[0.15em] text-[#e3c38e]">
+                      {num}
+                    </span>
+                    <span className="font-['Poppins'] text-[16px] font-[600] text-[#f3ede2] transition-colors group-hover:text-[#e3c38e]">
+                      {label}
+                    </span>
+                  </div>
+                  <span className="font-['Poppins'] text-[14px] text-[#e3c38e] transition-transform duration-200 group-hover:translate-x-1">
+                    →
+                  </span>
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
       </header>
 
       <section className="flex w-full max-w-[1280px] gap-5 px-10 pb-5 items-stretch mobile:flex-col mobile:px-5">
-        <div className="flex grow shrink-0 basis-0 flex-col items-start justify-between overflow-hidden bg-[#1a3530] px-14 py-14 gap-12 relative rounded-tl-[72px] rounded-br-[72px] rounded-tr-[20px] rounded-bl-[20px] mobile:basis-auto mobile:w-full mobile:px-6 mobile:py-10">
-          <div className="flex flex-col items-start gap-6 relative">
-            <span className="animate-hero-1 font-['Poppins'] text-[13px] font-[600] leading-[20px] tracking-[0.3em] text-[#e3c38e]">
-              ADDIS ABABA · CREATIVE STUDIO
-            </span>
-            <h1 className="animate-hero-2 max-w-[640px] font-['Poppins'] text-[64px] font-[700] leading-[68px] tracking-[-0.02em] text-[#f3ede2] mobile:text-[40px] mobile:leading-[44px]">
-              Creativity that moves brands.
-            </h1>
-            <span className="animate-hero-3 max-w-[520px] font-['Poppins'] text-[18px] font-[400] leading-[30px] text-[#d9d1c0]">
-              Video, graphics, websites and copy from one team, so your brand
-              looks the same everywhere your customers see it.
-            </span>
-          </div>
-          <div className="animate-hero-4 flex flex-wrap items-center gap-3 relative">
-            <a
-              href="#contact"
-              onClick={(e) => smoothScrollTo(e, "#contact")}
-              className="group flex items-center gap-3 rounded-[9999px] bg-[#e3c38e] px-6 py-4 transition-colors hover:bg-[#edd3a6]"
-            >
-              <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#1a3530]">
-                Book a free consultation
+        <div className="flex grow shrink-0 basis-0 items-center gap-10 self-stretch overflow-hidden bg-[#1a3530] px-14 py-14 relative rounded-tl-[72px] rounded-br-[72px] rounded-tr-[20px] rounded-bl-[20px] mobile:basis-auto mobile:w-full mobile:flex-col mobile:items-start mobile:gap-8 mobile:px-6 mobile:pt-10 mobile:pb-8 mobile:rounded-tl-[40px] mobile:rounded-br-[40px] mobile:rounded-tr-[16px] mobile:rounded-bl-[16px]">
+          <div className="flex grow shrink-0 basis-0 flex-col items-start gap-10 relative mobile:gap-8 mobile:basis-auto mobile:w-full">
+            <div className="flex flex-col items-start gap-6">
+              <span className="animate-hero-1 font-['Poppins'] text-[13px] font-[600] leading-[20px] tracking-[0.3em] text-[#e3c38e] mobile:text-[11px] mobile:leading-[16.5px] mobile:tracking-[0.18em]">
+                CREATIVE STUDIO · ADDIS ABABA
               </span>
-              <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#1a3530] transition-transform duration-200 group-hover:translate-x-0.5">
-                →
+              <h1 className="animate-hero-2 max-w-[640px] font-['Poppins'] text-[64px] font-[700] leading-[68px] tracking-[-0.02em] text-[#f3ede2] mobile:text-[40px] mobile:leading-[44px]">
+                Creativity that moves brands.
+              </h1>
+              <span className="animate-hero-3 max-w-[540px] font-['Poppins'] text-[18px] font-[400] leading-[30px] text-[#d9d1c0] mobile:text-[16px] mobile:leading-[26px] mobile:tracking-normal">
+                One team for your videos, designs, website and copy, so your
+                brand looks and sounds the same everywhere customers find you.
               </span>
-            </a>
-            <a
-              href="#work"
-              onClick={(e) => smoothScrollTo(e, "#work")}
-              className="flex items-center rounded-[9999px] border border-solid border-[#e3c38e] px-6 py-4 transition-colors hover:bg-[#244a43]"
-            >
-              <span className="font-['Poppins'] text-[15px] font-[500] leading-[22px] text-[#f3ede2]">
-                See our work
+            </div>
+            <div className="animate-hero-4 flex flex-wrap items-center gap-3 mobile:w-full mobile:flex-none mobile:flex-col mobile:flex-nowrap mobile:items-stretch">
+              <a
+                href="#contact"
+                onClick={(e) => smoothScrollTo(e, "#contact")}
+                className="group flex items-center gap-3 rounded-[9999px] bg-[#e3c38e] px-6 py-4 transition-colors hover:bg-[#edd3a6] mobile:w-full mobile:flex-none mobile:justify-center"
+              >
+                <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#1a3530]">
+                  Book a free call
+                </span>
+                <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#1a3530] transition-transform duration-200 group-hover:translate-x-0.5">
+                  →
+                </span>
+              </a>
+              <a
+                href="#work"
+                onClick={(e) => smoothScrollTo(e, "#work")}
+                className="flex items-center rounded-[9999px] border border-solid border-[#e3c38e] px-6 py-4 transition-colors hover:bg-[#244a43] mobile:w-full mobile:flex-none mobile:justify-center"
+              >
+                <span className="font-['Poppins'] text-[15px] font-[500] leading-[22px] text-[#f3ede2]">
+                  See our work
+                </span>
+              </a>
+            </div>
+            <div className="animate-hero-4 flex w-full flex-wrap items-center gap-2 border-t border-solid border-[#3b5c55] pt-6">
+              {[
+                "Marketing & video",
+                "Branding",
+                "Websites",
+                "Restaurant QR menus",
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="font-['Poppins'] text-[13px] font-[500] leading-[18px] text-[#d9d1c0] rounded-full border border-solid border-[#3b5c55] px-3 py-1.5 transition-colors hover:border-[#e3c38e] hover:text-[#f3ede2] mobile:text-[12px] mobile:leading-[18px] mobile:tracking-normal"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="animate-hero-2 flex w-[400px] flex-none flex-col items-center justify-center gap-8 self-stretch relative mobile:hidden">
+            <div className="flex h-2 w-32 flex-none items-start absolute top-0 right-0 bg-[repeating-linear-gradient(115deg,#e3c38e_0_2px,transparent_2px_6px)] opacity-60" />
+            <div className="animate-emblem-glow flex h-[300px] w-[300px] flex-none items-center justify-center rounded-[9999px] border border-solid border-[#3b5c55] bg-[#203f39] transition-transform duration-300 hover:scale-[1.04]">
+              <img
+                className="animate-emblem-float h-[200px] w-[200px] flex-none object-contain"
+                src="https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/rlfukvvjiyppjjbxnwa7.png"
+                alt="Grace Creative Studio emblem"
+              />
+            </div>
+            <div className="flex flex-col items-center gap-1">
+              <span className="font-['Poppins'] text-[28px] font-[700] leading-[32px] tracking-[0.35em] text-[#f3ede2]">
+                GRACE
               </span>
-            </a>
+              <span className="font-['Poppins'] text-[11px] font-[600] leading-[16px] tracking-[0.45em] text-[#e3c38e]">
+                CREATIVE STUDIO
+              </span>
+            </div>
+            <div className="flex h-2 w-32 flex-none items-start absolute bottom-0 left-0 bg-[repeating-linear-gradient(115deg,#e3c38e_0_2px,transparent_2px_6px)] opacity-60" />
           </div>
-          <div className="animate-hero-4 flex flex-wrap items-center gap-x-6 gap-y-2 relative">
-            <span className="font-['Poppins'] text-[13px] font-[500] leading-[20px] text-[#d9d1c0]">
-              Marketing &amp; video
-            </span>
-            <span className="font-['Poppins'] text-[13px] font-[500] leading-[20px] text-[#e3c38e]">
-              ·
-            </span>
-            <span className="font-['Poppins'] text-[13px] font-[500] leading-[20px] text-[#d9d1c0]">
-              Branding
-            </span>
-            <span className="font-['Poppins'] text-[13px] font-[500] leading-[20px] text-[#e3c38e]">
-              ·
-            </span>
-            <span className="font-['Poppins'] text-[13px] font-[500] leading-[20px] text-[#d9d1c0]">
-              Websites
-            </span>
-            <span className="font-['Poppins'] text-[13px] font-[500] leading-[20px] text-[#e3c38e]">
-              ·
-            </span>
-            <span className="font-['Poppins'] text-[13px] font-[500] leading-[20px] text-[#d9d1c0]">
-              Restaurant QR menus
-            </span>
-          </div>
-        </div>
-        <div className="animate-hero-2 flex w-[420px] flex-none flex-col items-center justify-center gap-8 overflow-hidden bg-[#e3c38e] px-10 py-12 relative rounded-tr-[72px] rounded-bl-[72px] rounded-tl-[20px] rounded-br-[20px] mobile:w-full mobile:flex-none mobile:py-10">
-          <div className="flex h-2 w-40 flex-none items-start absolute top-10 left-10 bg-[repeating-linear-gradient(115deg,#1a3530_0_2px,transparent_2px_6px)] opacity-40 mobile:hidden" />
-          <div className="animate-emblem-glow flex h-56 w-56 flex-none items-center justify-center bg-[#1a3530] rounded-tl-[72px] rounded-br-[72px] rounded-tr-[20px] rounded-bl-[20px] mobile:h-40 mobile:w-40 transition-transform duration-300 hover:scale-[1.05]">
-            <img
-              className="animate-emblem-float h-36 w-36 flex-none object-contain mobile:h-24 mobile:w-24"
-              src="https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/rlfukvvjiyppjjbxnwa7.png"
-              alt="Grace Creative Studio emblem"
-            />
-          </div>
-          <div className="flex flex-col items-center gap-1">
-            <span className="font-['Poppins'] text-[32px] font-[700] leading-[36px] tracking-[0.3em] text-[#1a3530]">
-              GRACE
-            </span>
-            <span className="font-['Poppins'] text-[12px] font-[600] leading-[18px] tracking-[0.4000000000000001em] text-[#1a3530]">
-              CREATIVE STUDIO
-            </span>
-          </div>
-          <div className="flex h-2 w-40 flex-none items-start absolute bottom-10 right-10 bg-[repeating-linear-gradient(115deg,#1a3530_0_2px,transparent_2px_6px)] opacity-40 mobile:hidden" />
         </div>
       </section>
 
