@@ -320,50 +320,35 @@ function GraceCreativeStudio() {
                 CREATIVE STUDIO · ADDIS ABABA
               </span>
               <h1 className="animate-hero-2 max-w-[640px] font-['Poppins'] text-[64px] font-[700] leading-[68px] tracking-[-0.02em] text-[#f3ede2] mobile:text-[40px] mobile:leading-[44px]">
-                Creativity that moves brands.
+                Creativity built to grow brands.
               </h1>
               <span className="animate-hero-3 max-w-[540px] font-['Poppins'] text-[18px] font-[400] leading-[30px] text-[#d9d1c0] mobile:text-[16px] mobile:leading-[26px] mobile:tracking-normal">
-                One team for your videos, designs, website and copy, so your
-                brand looks and sounds the same everywhere customers find you.
+                From scroll-stopping reels to custom websites and QR menus, we
+                turn your brand into something customers remember and trust.
               </span>
             </div>
-            <div className="animate-hero-4 flex flex-wrap items-center gap-3 mobile:w-full mobile:flex-none mobile:flex-col mobile:flex-nowrap mobile:items-stretch">
+            <div className="animate-hero-4 flex flex-wrap items-center gap-3">
               <a
                 href="#contact"
                 onClick={(e) => smoothScrollTo(e, "#contact")}
-                className="group flex items-center gap-3 rounded-[9999px] bg-[#e3c38e] px-6 py-4 transition-colors hover:bg-[#edd3a6] mobile:w-full mobile:flex-none mobile:justify-center"
+                className="group flex items-center gap-3 rounded-[9999px] bg-[#e3c38e] px-6 py-4 transition-colors hover:bg-[#edd3a6] mobile:px-5 mobile:py-3"
               >
-                <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#1a3530]">
+                <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#1a3530] mobile:text-[14px]">
                   Book a free call
                 </span>
-                <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#1a3530] transition-transform duration-200 group-hover:translate-x-0.5">
+                <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#1a3530] transition-transform duration-200 group-hover:translate-x-0.5 mobile:text-[14px]">
                   →
                 </span>
               </a>
               <a
                 href="#work"
                 onClick={(e) => smoothScrollTo(e, "#work")}
-                className="flex items-center rounded-[9999px] border border-solid border-[#e3c38e] px-6 py-4 transition-colors hover:bg-[#244a43] mobile:w-full mobile:flex-none mobile:justify-center"
+                className="flex items-center rounded-[9999px] border border-solid border-[#e3c38e] px-6 py-4 transition-colors hover:bg-[#244a43] mobile:px-5 mobile:py-3"
               >
-                <span className="font-['Poppins'] text-[15px] font-[500] leading-[22px] text-[#f3ede2]">
+                <span className="font-['Poppins'] text-[15px] font-[500] leading-[22px] text-[#f3ede2] mobile:text-[14px]">
                   See our work
                 </span>
               </a>
-            </div>
-            <div className="animate-hero-4 flex w-full flex-wrap items-center gap-2 border-t border-solid border-[#3b5c55] pt-6">
-              {[
-                "Marketing & video",
-                "Branding",
-                "Websites",
-                "Restaurant QR menus",
-              ].map((tag) => (
-                <span
-                  key={tag}
-                  className="font-['Poppins'] text-[13px] font-[500] leading-[18px] text-[#d9d1c0] rounded-full border border-solid border-[#3b5c55] px-3 py-1.5 transition-colors hover:border-[#e3c38e] hover:text-[#f3ede2] mobile:text-[12px] mobile:leading-[18px] mobile:tracking-normal"
-                >
-                  {tag}
-                </span>
-              ))}
             </div>
           </div>
           <div className="animate-hero-2 flex w-[400px] flex-none flex-col items-center justify-center gap-8 self-stretch relative mobile:hidden">
@@ -886,8 +871,8 @@ function GraceCreativeStudio() {
             </span>
           </div>
         </div>
-        <div className="flex w-full flex-wrap items-center gap-3 pt-4">
-          <span className="font-['Poppins'] text-[13px] font-[600] leading-[20px] tracking-[0.2em] text-[#7a521a]">
+        <div className="flex w-full flex-wrap items-center gap-3 pt-4 mobile:gap-2">
+          <span className="font-['Poppins'] text-[13px] font-[600] leading-[20px] tracking-[0.2em] text-[#7a521a] mobile:w-full mobile:mb-1">
             WE WORK WITH
           </span>
           {[
@@ -899,7 +884,7 @@ function GraceCreativeStudio() {
           ].map((industry) => (
             <span
               key={industry}
-              className="font-['Poppins'] text-[14px] font-[500] leading-[21px] text-[#1a3530] rounded-full bg-[#f3ede2] px-4 py-2 transition-colors hover:bg-[#1a3530] hover:text-[#f3ede2]"
+              className="font-['Poppins'] text-[14px] font-[500] leading-[21px] text-[#1a3530] rounded-full bg-[#f3ede2] px-4 py-2 transition-colors hover:bg-[#1a3530] hover:text-[#f3ede2] mobile:text-[13px] mobile:px-3.5 mobile:py-1.5"
             >
               {industry}
             </span>
@@ -919,71 +904,33 @@ function GraceCreativeStudio() {
             ቡድናችን
           </span>
         </div>
-        <div className="w-full items-start gap-5 grid grid-cols-4 mobile:grid-cols-1">
-          <div className="flex flex-col items-start gap-4 self-stretch rounded-2xl bg-[#f3ede2] px-6 py-6 transition-transform duration-300 hover:-translate-y-1">
-            <span className="h-14 w-14 flex-none font-['Poppins'] text-[18px] font-[700] leading-[26px] text-[#e3c38e] flex items-center justify-center rounded-full bg-[#1a3530]">
-              NW
-            </span>
-            <div className="flex min-w-0 flex-col items-start">
-              <span className="font-['Poppins'] text-[17px] font-[700] leading-[25px] text-[#1a3530]">
-                Natnael Wasihun
+        <div className="w-full items-start gap-5 grid grid-cols-4 mobile:grid-cols-1 mobile:gap-3">
+          {[
+            ["NW", "Natnael Wasihun", "Graphic Designer", "Addis Ababa"],
+            ["ET", "Eyuel Teshome", "Social Media Marketer", "Adama · Mezigeb Digital"],
+            ["MW", "Muluberhan W/Gabriel", "Copywriter & Concepts", "Advertising Strategist"],
+            ["LZ", "Leoul Zerihun", "Web Developer", "Websites & web apps"],
+          ].map(([initials, name, role, location]) => (
+            <div
+              key={initials}
+              className="flex flex-col items-start gap-4 self-stretch rounded-2xl bg-[#f3ede2] px-6 py-6 transition-transform duration-300 hover:-translate-y-1 mobile:flex-row mobile:items-center mobile:gap-4 mobile:px-5 mobile:py-4"
+            >
+              <span className="h-14 w-14 flex-none font-['Poppins'] text-[18px] font-[700] leading-[26px] text-[#e3c38e] flex items-center justify-center rounded-full bg-[#1a3530] mobile:h-12 mobile:w-12 mobile:text-[16px]">
+                {initials}
               </span>
-              <span className="font-['Poppins'] text-[14px] font-[600] leading-[21px] text-[#7a521a]">
-                Graphic Designer
-              </span>
-              <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#3a4a45]">
-                Addis Ababa
-              </span>
+              <div className="flex min-w-0 flex-col items-start">
+                <span className="font-['Poppins'] text-[17px] font-[700] leading-[25px] text-[#1a3530] mobile:text-[16px] mobile:leading-[22px]">
+                  {name}
+                </span>
+                <span className="font-['Poppins'] text-[14px] font-[600] leading-[21px] text-[#7a521a] mobile:text-[13px]">
+                  {role}
+                </span>
+                <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#3a4a45] mobile:text-[12px]">
+                  {location}
+                </span>
+              </div>
             </div>
-          </div>
-          <div className="flex flex-col items-start gap-4 self-stretch rounded-2xl bg-[#f3ede2] px-6 py-6 transition-transform duration-300 hover:-translate-y-1">
-            <span className="h-14 w-14 flex-none font-['Poppins'] text-[18px] font-[700] leading-[26px] text-[#e3c38e] flex items-center justify-center rounded-full bg-[#1a3530]">
-              ET
-            </span>
-            <div className="flex min-w-0 flex-col items-start">
-              <span className="font-['Poppins'] text-[17px] font-[700] leading-[25px] text-[#1a3530]">
-                Eyuel Teshome
-              </span>
-              <span className="font-['Poppins'] text-[14px] font-[600] leading-[21px] text-[#7a521a]">
-                Social Media Marketer
-              </span>
-              <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#3a4a45]">
-                Adama · Mezigeb Digital
-              </span>
-            </div>
-          </div>
-          <div className="flex flex-col items-start gap-4 self-stretch rounded-2xl bg-[#f3ede2] px-6 py-6 transition-transform duration-300 hover:-translate-y-1">
-            <span className="h-14 w-14 flex-none font-['Poppins'] text-[18px] font-[700] leading-[26px] text-[#e3c38e] flex items-center justify-center rounded-full bg-[#1a3530]">
-              MW
-            </span>
-            <div className="flex min-w-0 flex-col items-start">
-              <span className="font-['Poppins'] text-[17px] font-[700] leading-[25px] text-[#1a3530]">
-                Muluberhan W/Gabriel
-              </span>
-              <span className="font-['Poppins'] text-[14px] font-[600] leading-[21px] text-[#7a521a]">
-                Copywriter &amp; Concepts
-              </span>
-              <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#3a4a45]">
-                Advertising Strategist
-              </span>
-            </div>
-          </div>
-          <div className="flex flex-col items-start gap-4 self-stretch rounded-2xl bg-[#f3ede2] px-6 py-6 transition-transform duration-300 hover:-translate-y-1">
-            <span className="h-14 w-14 flex-none font-['Poppins'] text-[18px] font-[700] leading-[26px] text-[#e3c38e] flex items-center justify-center rounded-full bg-[#1a3530]">
-              LZ
-            </span>
-            <div className="flex min-w-0 flex-col items-start">
-              <span className="font-['Poppins'] text-[17px] font-[700] leading-[25px] text-[#1a3530]">
-                Leoul Zerihun
-              </span>
-              <span className="font-['Poppins'] text-[14px] font-[600] leading-[21px] text-[#7a521a]">
-                Web Developer
-              </span>
-              <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#3a4a45]">
-                Websites &amp; web apps
-              </span>
-            </div>
-          </div>
+          ))}
         </div>
         <span className="font-['Poppins'] text-[14px] font-[400] leading-[21px] text-[#3a4a45]">
           Plus our video editor and videographer.
