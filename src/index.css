@@ -49,6 +49,33 @@ body,
   }
 }
 
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loadBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 2.4s linear infinite;
+}
+
+.animate-load-bar {
+  transform-origin: left;
+  animation: loadBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .animate-float-slow {
   animation: floatSlow 7s ease-in-out infinite;
 }

@@ -8,6 +8,25 @@ function GraceCreativeStudio() {
   const [activeWorkTab, setActiveWorkTab] = useState("websites");
   const [scrollY, setScrollY] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [introState, setIntroState] = useState(() => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return "done";
+    }
+    return "loading";
+  });
+
+  useEffect(() => {
+    if (introState === "done") return;
+    const t1 = setTimeout(() => setIntroState("fading"), 950);
+    const t2 = setTimeout(() => setIntroState("done"), 1400);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [introState]);
 
   useEffect(() => {
     let rafId = null;
@@ -62,6 +81,35 @@ function GraceCreativeStudio() {
 
   return (
     <div className="flex h-full w-full flex-col items-center bg-[#e5dccb] font-['Poppins']">
+      {introState !== "done" && (
+        <div
+          aria-hidden="true"
+          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-[#1a3530] transition-all duration-500 ${
+            introState === "fading"
+              ? "opacity-0 -translate-y-3 pointer-events-none"
+              : "opacity-100 translate-y-0"
+          }`}
+        >
+          <div className="relative flex h-20 w-20 items-center justify-center">
+            <img
+              className="animate-spin-slow h-16 w-16 object-contain"
+              src="https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/rlfukvvjiyppjjbxnwa7.png"
+              alt=""
+            />
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <span className="font-['Poppins'] text-[22px] font-[700] tracking-[0.35em] text-[#f3ede2]">
+              GRACE
+            </span>
+            <span className="font-['Poppins'] text-[10px] font-[500] tracking-[0.4em] text-[#e3c38e]">
+              CREATIVE STUDIO
+            </span>
+          </div>
+          <div className="h-[2px] w-40 overflow-hidden rounded-full bg-[#2b4d46]">
+            <div className="animate-load-bar h-full w-full bg-[#e3c38e]" />
+          </div>
+        </div>
+      )}
       <div className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none">
         <div
           className="h-full bg-[#e3c38e] transition-[width] duration-75"
