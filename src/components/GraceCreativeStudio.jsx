@@ -6,6 +6,48 @@ function GraceCreativeStudio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [reelOpen, setReelOpen] = useState(false);
   const [activeWorkTab, setActiveWorkTab] = useState("websites");
+  const [scrollY, setScrollY] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    let rafId = null;
+    const updateScroll = () => {
+      const y = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollY(y);
+      setScrollProgress(docHeight > 0 ? (y / docHeight) * 100 : 0);
+
+      const sections = [
+        ["video", "work-video"],
+        ["graphics", "work-graphics"],
+        ["websites", "work-websites"],
+      ];
+      for (const [id, elId] of sections) {
+        const el = document.getElementById(elId);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= window.innerHeight * 0.45) {
+            setActiveWorkTab(id);
+            break;
+          }
+        }
+      }
+      rafId = null;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -20,6 +62,12 @@ function GraceCreativeStudio() {
 
   return (
     <div className="flex h-full w-full flex-col items-center bg-[#e5dccb] font-['Poppins']">
+      <div className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none">
+        <div
+          className="h-full bg-[#e3c38e] transition-[width] duration-75"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
       <header className="flex w-full max-w-[1280px] flex-col px-10 py-6 mobile:px-5">
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-3">
@@ -161,7 +209,10 @@ function GraceCreativeStudio() {
             </a>
           </div>
           <img
-            className="animate-float-slow h-[420px] w-[420px] flex-none object-contain absolute -right-24 -bottom-20 opacity-20 mobile:hidden pointer-events-none"
+            className="h-[420px] w-[420px] flex-none object-contain absolute -right-24 -bottom-20 opacity-20 mobile:hidden pointer-events-none will-change-transform"
+            style={{
+              transform: `translate3d(0, ${Math.min(scrollY * 0.12, 60)}px, 0) rotate(${scrollY * 0.04}deg)`,
+            }}
             src="https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/rlfukvvjiyppjjbxnwa7.png"
             alt=""
           />
@@ -1030,7 +1081,10 @@ function GraceCreativeStudio() {
         className="flex w-full flex-col items-center gap-8 overflow-hidden bg-[#1a3530] px-10 pt-24 pb-10 relative mobile:px-5 mobile:pt-16"
       >
         <img
-          className="animate-float-slow h-[560px] w-[560px] flex-none object-contain absolute -left-40 -top-24 opacity-10 mobile:hidden pointer-events-none"
+          className="h-[560px] w-[560px] flex-none object-contain absolute -left-40 -top-24 opacity-10 mobile:hidden pointer-events-none will-change-transform"
+          style={{
+            transform: `rotate(${scrollY * -0.03}deg)`,
+          }}
           src="https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/rlfukvvjiyppjjbxnwa7.png"
           alt=""
         />
@@ -1097,6 +1151,17 @@ function GraceCreativeStudio() {
           </span>
         </div>
       </footer>
+
+      {scrollY > 500 && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Scroll to top"
+          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[#e3c38e] text-[#1a3530] shadow-lg transition-transform duration-200 hover:scale-110 animate-modal-pop font-bold"
+        >
+          ↑
+        </button>
+      )}
 
       {reelOpen && (
         <div
