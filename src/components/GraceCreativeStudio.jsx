@@ -62,7 +62,10 @@ function GraceCreativeStudio() {
     const prefersReduced = window.matchMedia?.(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const targetY = target.getBoundingClientRect().top + window.scrollY - 16;
+    const targetY = Math.max(
+      0,
+      Math.round(target.getBoundingClientRect().top + window.scrollY)
+    );
 
     if (prefersReduced) {
       window.scrollTo(0, targetY);
@@ -184,7 +187,7 @@ function GraceCreativeStudio() {
         />
       </div>
 
-      <header className="flex w-full max-w-[1280px] flex-col px-10 py-6 mobile:px-5">
+      <header className="relative z-40 flex w-full max-w-[1280px] flex-col px-10 py-6 mobile:px-5">
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 flex-none items-center justify-center bg-[#1a3530] rounded-tl-[14px] rounded-br-[14px] rounded-tr-[4px] rounded-bl-[4px] transition-transform duration-300 hover:rotate-3">
@@ -262,10 +265,10 @@ function GraceCreativeStudio() {
           </div>
         </div>
         <div
-          className={`hidden mobile:grid transition-[grid-template-rows,opacity,transform,margin] duration-300 ease-out ${
+          className={`hidden mobile:grid absolute left-5 right-5 top-full z-50 transition-[grid-template-rows,opacity,transform] duration-300 ease-out ${
             mobileMenuOpen
-              ? "grid-rows-[1fr] opacity-100 mt-4 translate-y-0"
-              : "grid-rows-[0fr] opacity-0 mt-0 -translate-y-2 pointer-events-none"
+              ? "grid-rows-[1fr] opacity-100 translate-y-0"
+              : "grid-rows-[0fr] opacity-0 -translate-y-2 pointer-events-none"
           }`}
         >
           <div className="overflow-hidden">
@@ -750,13 +753,36 @@ function GraceCreativeStudio() {
                 </span>
                 <div className="flex w-full flex-col items-start">
                   {[
-                    ["Lalo Bakery Solutions", "3 ads"],
-                    ["Beti Beauty Supply", "3 ads"],
-                    ["Lalo Fixtec Ethiopia", "2 ads"],
-                    ["Deluxe Properties", "1 ad"],
-                  ].map(([name, meta], idx, arr) => (
+                    {
+                      name: "Lalo Bakery Solutions",
+                      links: [
+                        "https://vt.tiktok.com/ZSsjhVuwg/",
+                        "https://vt.tiktok.com/ZSsjh51c5/",
+                        "https://vt.tiktok.com/ZSsjk8TP8/",
+                      ],
+                    },
+                    {
+                      name: "Beti Beauty Supply",
+                      links: [
+                        "https://vt.tiktok.com/ZSsjkDe1v/",
+                        "https://vt.tiktok.com/ZSsjktRC2/",
+                        "https://vt.tiktok.com/ZSsjkWxPS/",
+                      ],
+                    },
+                    {
+                      name: "Lalo Fixtec Ethiopia",
+                      links: [
+                        "https://vt.tiktok.com/ZSsjhWAgE/",
+                        "https://vt.tiktok.com/ZSsjh7jwK/",
+                      ],
+                    },
+                    {
+                      name: "Deluxe Properties",
+                      links: ["https://vt.tiktok.com/ZSsjhoJs1/"],
+                    },
+                  ].map((brand, idx, arr) => (
                     <div
-                      key={name}
+                      key={brand.name}
                       className={`flex w-full items-center justify-between gap-3 py-3 ${
                         idx < arr.length - 1
                           ? "border-b border-solid border-[#3b5c55]"
@@ -764,11 +790,22 @@ function GraceCreativeStudio() {
                       }`}
                     >
                       <span className="font-['Poppins'] text-[14px] font-[600] leading-[22px] text-[#f3ede2]">
-                        {name}
+                        {brand.name}
                       </span>
-                      <span className="shrink-0 whitespace-nowrap text-right font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
-                        {meta}
-                      </span>
+                      <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                        {brand.links.map((url, linkIdx) => (
+                          <a
+                            key={url}
+                            href={url}
+                            target="_blank"
+                            rel="noreferrer"
+                            title={`Watch ${brand.name} ad ${linkIdx + 1} on TikTok`}
+                            className="rounded-full bg-[#e3c38e] px-2.5 py-0.5 font-['Poppins'] text-[11px] font-[600] text-[#1a3530] transition-colors hover:bg-[#edd3a6]"
+                          >
+                            ▶ {brand.links.length === 1 ? "Ad" : `0${linkIdx + 1}`}
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 </div>
