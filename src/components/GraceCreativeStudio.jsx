@@ -312,17 +312,17 @@ function GraceCreativeStudio() {
         </div>
       </header>
 
-      <section className="flex w-full max-w-[1280px] gap-5 px-10 pb-5 items-stretch mobile:flex-col mobile:px-5">
-        <div className="flex grow shrink-0 basis-0 items-center gap-10 self-stretch overflow-hidden bg-[#1a3530] px-14 py-14 relative rounded-tl-[72px] rounded-br-[72px] rounded-tr-[20px] rounded-bl-[20px] mobile:basis-auto mobile:w-full mobile:flex-col mobile:items-start mobile:gap-8 mobile:px-6 mobile:pt-10 mobile:pb-8 mobile:rounded-tl-[40px] mobile:rounded-br-[40px] mobile:rounded-tr-[16px] mobile:rounded-bl-[16px]">
+      <section className="flex w-full max-w-[1280px] gap-5 px-10 pb-0 items-stretch mobile:flex-col mobile:px-3">
+        <div className="flex grow shrink-0 basis-0 items-center gap-12 self-stretch overflow-hidden bg-[#1a3530] px-12 py-20 min-h-[540px] relative rounded-tl-[72px] rounded-br-[72px] rounded-tr-[20px] rounded-bl-[20px] mobile:min-h-0 mobile:basis-auto mobile:w-full mobile:flex-col mobile:items-start mobile:gap-8 mobile:px-5 mobile:py-12 mobile:rounded-tl-[36px] mobile:rounded-br-[36px] mobile:rounded-tr-[14px] mobile:rounded-bl-[14px]">
           <div className="flex grow shrink-0 basis-0 flex-col items-start gap-10 relative mobile:gap-8 mobile:basis-auto mobile:w-full">
             <div className="flex flex-col items-start gap-6">
               <span className="animate-hero-1 font-['Poppins'] text-[13px] font-[600] leading-[20px] tracking-[0.3em] text-[#e3c38e] mobile:text-[11px] mobile:leading-[16.5px] mobile:tracking-[0.18em]">
                 CREATIVE STUDIO · ADDIS ABABA
               </span>
-              <h1 className="animate-hero-2 max-w-[640px] font-['Poppins'] text-[64px] font-[700] leading-[68px] tracking-[-0.02em] text-[#f3ede2] mobile:text-[40px] mobile:leading-[44px]">
+              <h1 className="animate-hero-2 max-w-[680px] font-['Poppins'] text-[64px] font-[700] leading-[68px] tracking-[-0.02em] text-[#f3ede2] mobile:text-[40px] mobile:leading-[44px]">
                 Creativity built to grow brands.
               </h1>
-              <span className="animate-hero-3 max-w-[540px] font-['Poppins'] text-[18px] font-[400] leading-[30px] text-[#d9d1c0] mobile:text-[16px] mobile:leading-[26px] mobile:tracking-normal">
+              <span className="animate-hero-3 max-w-[580px] font-['Poppins'] text-[18px] font-[400] leading-[30px] text-[#d9d1c0] mobile:text-[16px] mobile:leading-[26px] mobile:tracking-normal">
                 From scroll-stopping reels to custom websites and QR menus, we
                 turn your brand into something customers remember and trust.
               </span>
@@ -351,8 +351,7 @@ function GraceCreativeStudio() {
               </a>
             </div>
           </div>
-          <div className="animate-hero-2 flex w-[400px] flex-none flex-col items-center justify-center gap-8 self-stretch relative mobile:hidden">
-            <div className="flex h-2 w-32 flex-none items-start absolute top-0 right-0 bg-[repeating-linear-gradient(115deg,#e3c38e_0_2px,transparent_2px_6px)] opacity-60" />
+          <div className="animate-hero-2 flex w-[340px] flex-none flex-col items-center justify-center gap-8 self-stretch relative mobile:hidden">
             <div className="animate-emblem-glow flex h-[300px] w-[300px] flex-none items-center justify-center rounded-[9999px] border border-solid border-[#3b5c55] bg-[#203f39] transition-transform duration-300 hover:scale-[1.04]">
               <img
                 className="animate-emblem-float h-[200px] w-[200px] flex-none object-contain"
@@ -368,14 +367,13 @@ function GraceCreativeStudio() {
                 CREATIVE STUDIO
               </span>
             </div>
-            <div className="flex h-2 w-32 flex-none items-start absolute bottom-0 left-0 bg-[repeating-linear-gradient(115deg,#e3c38e_0_2px,transparent_2px_6px)] opacity-60" />
           </div>
         </div>
       </section>
 
       <section
         id="services"
-        className="flex w-full max-w-[1280px] flex-col items-start gap-8 px-10 py-20 mobile:px-5 mobile:py-14"
+        className="flex w-full max-w-[1280px] flex-col items-start gap-8 px-10 pt-12 pb-16 mobile:px-5 mobile:pt-10 mobile:pb-12"
       >
         <div className="flex w-full items-end justify-between gap-6 mobile:flex-col mobile:items-start">
           <div className="flex flex-col items-start gap-1">
