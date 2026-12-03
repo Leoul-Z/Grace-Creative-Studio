@@ -505,7 +505,7 @@ function GraceCreativeStudio() {
             className="flex w-full flex-col items-start gap-6 border-t border-solid border-[#3b5c55] pt-6"
           >
             <div className="flex w-full items-end justify-between gap-4">
-              <div className="flex items-end gap-4">
+              <div className="flex items-start gap-4">
                 <span className="font-['Poppins'] text-[48px] font-[700] leading-[48px] text-[#e3c38e]">
                   01
                 </span>
@@ -623,7 +623,7 @@ function GraceCreativeStudio() {
             id="work-graphics"
             className="flex w-full flex-col items-start gap-6 border-t border-solid border-[#3b5c55] pt-6"
           >
-            <div className="flex items-end gap-4">
+            <div className="flex items-start gap-4">
               <span className="font-['Poppins'] text-[48px] font-[700] leading-[48px] text-[#e3c38e]">
                 02
               </span>
@@ -704,7 +704,7 @@ function GraceCreativeStudio() {
             id="work-video"
             className="flex w-full flex-col items-start gap-6 border-t border-solid border-[#3b5c55] pt-6"
           >
-            <div className="flex items-end gap-4">
+            <div className="flex items-start gap-4">
               <span className="font-['Poppins'] text-[48px] font-[700] leading-[48px] text-[#e3c38e]">
                 03
               </span>
