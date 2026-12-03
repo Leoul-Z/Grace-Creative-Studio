@@ -2,9 +2,43 @@
 
 import { useEffect, useState } from "react";
 
+const GRAPHIC_DESIGNS = [
+  {
+    title: "Trust Market",
+    subtitle: "Sneakers ad",
+    src: "https://res.cloudinary.com/subframe/image/upload/v1796287028/uploads/47355/sodvn2n5k7uuv9whjovi.jpg",
+  },
+  {
+    title: "Trust Market",
+    subtitle: "Watch · Best Seller ad",
+    src: "https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/isibfkphgsjmjf6jvyhd.jpg",
+  },
+  {
+    title: "Trust Market",
+    subtitle: "Business card · Brand identity",
+    src: "https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/exoguneii6t8fdcyx1ub.jpg",
+  },
+  {
+    title: "Tsi Epoxy",
+    subtitle: "Social media post",
+    src: "https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/zhfii9jakfue944zhx79.jpg",
+  },
+  {
+    title: "Educational Thumbnail",
+    subtitle: "Amharic typography",
+    src: "https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/q1eajzbbjdogtze9b7ef.jpg",
+  },
+  {
+    title: "Amharic Poster",
+    subtitle: "Typography-led poster",
+    src: "https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/x4ifyhkwlrn1tymvbkeq.jpg",
+  },
+];
+
 function GraceCreativeStudio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [reelOpen, setReelOpen] = useState(false);
+  const [selectedDesignIndex, setSelectedDesignIndex] = useState(null);
   const [scrollY, setScrollY] = useState(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [introState, setIntroState] = useState(() => {
@@ -96,11 +130,20 @@ function GraceCreativeStudio() {
       if (e.key === "Escape") {
         setReelOpen(false);
         setMobileMenuOpen(false);
+        setSelectedDesignIndex(null);
+      } else if (selectedDesignIndex !== null) {
+        if (e.key === "ArrowRight") {
+          setSelectedDesignIndex((i) => (i + 1) % GRAPHIC_DESIGNS.length);
+        } else if (e.key === "ArrowLeft") {
+          setSelectedDesignIndex(
+            (i) => (i - 1 + GRAPHIC_DESIGNS.length) % GRAPHIC_DESIGNS.length
+          );
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [selectedDesignIndex]);
 
   return (
     <div className="flex h-full w-full flex-col items-center bg-[#e5dccb] font-['Poppins']">
@@ -611,110 +654,66 @@ function GraceCreativeStudio() {
               </div>
             </div>
             <div className="w-full items-start gap-5 grid grid-cols-[1fr_1fr_2fr] mobile:grid-cols-1">
-              <div className="group flex flex-col items-start gap-3">
-                <div className="w-full overflow-hidden rounded-2xl">
-                  <img
-                    className="h-[340px] w-full flex-none rounded-2xl object-cover transition-transform duration-300 group-hover:scale-105"
-                    src="https://res.cloudinary.com/subframe/image/upload/v1796287028/uploads/47355/sodvn2n5k7uuv9whjovi.jpg"
-                    alt="Trust Market sneakers ad"
-                  />
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="font-['Poppins'] text-[16px] font-[700] leading-[24px] text-[#f3ede2]">
-                    Trust Market
-                  </span>
-                  <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#d9d1c0]">
-                    Sneakers ad
-                  </span>
-                </div>
-              </div>
-              <div className="group flex flex-col items-start gap-3">
-                <div className="w-full overflow-hidden rounded-2xl">
-                  <img
-                    className="h-[340px] w-full flex-none rounded-2xl object-cover transition-transform duration-300 group-hover:scale-105"
-                    src="https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/isibfkphgsjmjf6jvyhd.jpg"
-                    alt="Trust Market watch ad"
-                  />
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="font-['Poppins'] text-[16px] font-[700] leading-[24px] text-[#f3ede2]">
-                    Trust Market
-                  </span>
-                  <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#d9d1c0]">
-                    Watch · Best Seller ad
-                  </span>
-                </div>
-              </div>
-              <div className="group flex flex-col items-start gap-3">
-                <div className="w-full overflow-hidden rounded-2xl">
-                  <img
-                    className="h-[340px] w-full flex-none rounded-2xl object-cover transition-transform duration-300 group-hover:scale-105"
-                    src="https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/exoguneii6t8fdcyx1ub.jpg"
-                    alt="Trust Market business card"
-                  />
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="font-['Poppins'] text-[16px] font-[700] leading-[24px] text-[#f3ede2]">
-                    Trust Market
-                  </span>
-                  <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#d9d1c0]">
-                    Business card · Brand identity
-                  </span>
-                </div>
-              </div>
+              {GRAPHIC_DESIGNS.slice(0, 3).map((item, offset) => (
+                <button
+                  key={`${item.title}-${item.subtitle}`}
+                  type="button"
+                  onClick={() => setSelectedDesignIndex(offset)}
+                  className="group flex w-full flex-col items-start gap-3 text-left cursor-pointer"
+                >
+                  <div className="flex h-[340px] w-full items-center justify-center overflow-hidden rounded-2xl border border-solid border-[#3b5c55] bg-[#203f39] p-3 transition-colors duration-300 group-hover:border-[#e3c38e] mobile:h-auto">
+                    <img
+                      className="h-full w-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-[1.03] mobile:max-h-[420px]"
+                      src={item.src}
+                      alt={`${item.title} ${item.subtitle}`}
+                    />
+                  </div>
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <div className="flex flex-col items-start">
+                      <span className="font-['Poppins'] text-[16px] font-[700] leading-[24px] text-[#f3ede2] transition-colors group-hover:text-[#e3c38e]">
+                        {item.title}
+                      </span>
+                      <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#d9d1c0]">
+                        {item.subtitle}
+                      </span>
+                    </div>
+                    <span className="font-['Poppins'] text-[12px] font-[600] text-[#e3c38e] opacity-0 transition-opacity duration-200 group-hover:opacity-100 mobile:opacity-100">
+                      View ↗
+                    </span>
+                  </div>
+                </button>
+              ))}
             </div>
             <div className="w-full items-start gap-5 grid grid-cols-[1fr_2fr_1fr] mobile:grid-cols-1">
-              <div className="group flex flex-col items-start gap-3">
-                <div className="w-full overflow-hidden rounded-2xl">
-                  <img
-                    className="h-[340px] w-full flex-none rounded-2xl object-cover transition-transform duration-300 group-hover:scale-105"
-                    src="https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/zhfii9jakfue944zhx79.jpg"
-                    alt="Tsi Epoxy social media post"
-                  />
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="font-['Poppins'] text-[16px] font-[700] leading-[24px] text-[#f3ede2]">
-                    Tsi Epoxy
-                  </span>
-                  <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#d9d1c0]">
-                    Social media post
-                  </span>
-                </div>
-              </div>
-              <div className="group flex flex-col items-start gap-3">
-                <div className="w-full overflow-hidden rounded-2xl">
-                  <img
-                    className="h-[340px] w-full flex-none rounded-2xl object-cover transition-transform duration-300 group-hover:scale-105"
-                    src="https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/q1eajzbbjdogtze9b7ef.jpg"
-                    alt="Educational Thumbnail"
-                  />
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="font-['Poppins'] text-[16px] font-[700] leading-[24px] text-[#f3ede2]">
-                    Educational Thumbnail
-                  </span>
-                  <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#d9d1c0]">
-                    Amharic typography
-                  </span>
-                </div>
-              </div>
-              <div className="group flex flex-col items-start gap-3">
-                <div className="w-full overflow-hidden rounded-2xl">
-                  <img
-                    className="h-[340px] w-full flex-none rounded-2xl object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                    src="https://res.cloudinary.com/subframe/image/upload/v1796287029/uploads/47355/x4ifyhkwlrn1tymvbkeq.jpg"
-                    alt="Amharic Poster"
-                  />
-                </div>
-                <div className="flex flex-col items-start">
-                  <span className="font-['Poppins'] text-[16px] font-[700] leading-[24px] text-[#f3ede2]">
-                    Amharic Poster
-                  </span>
-                  <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#d9d1c0]">
-                    Typography-led poster
-                  </span>
-                </div>
-              </div>
+              {GRAPHIC_DESIGNS.slice(3, 6).map((item, offset) => (
+                <button
+                  key={`${item.title}-${item.subtitle}`}
+                  type="button"
+                  onClick={() => setSelectedDesignIndex(offset + 3)}
+                  className="group flex w-full flex-col items-start gap-3 text-left cursor-pointer"
+                >
+                  <div className="flex h-[340px] w-full items-center justify-center overflow-hidden rounded-2xl border border-solid border-[#3b5c55] bg-[#203f39] p-3 transition-colors duration-300 group-hover:border-[#e3c38e] mobile:h-auto">
+                    <img
+                      className="h-full w-full object-contain rounded-xl transition-transform duration-300 group-hover:scale-[1.03] mobile:max-h-[420px]"
+                      src={item.src}
+                      alt={`${item.title} ${item.subtitle}`}
+                    />
+                  </div>
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <div className="flex flex-col items-start">
+                      <span className="font-['Poppins'] text-[16px] font-[700] leading-[24px] text-[#f3ede2] transition-colors group-hover:text-[#e3c38e]">
+                        {item.title}
+                      </span>
+                      <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#d9d1c0]">
+                        {item.subtitle}
+                      </span>
+                    </div>
+                    <span className="font-['Poppins'] text-[12px] font-[600] text-[#e3c38e] opacity-0 transition-opacity duration-200 group-hover:opacity-100 mobile:opacity-100">
+                      View ↗
+                    </span>
+                  </div>
+                </button>
+              ))}
             </div>
           </div>
 
@@ -767,38 +766,28 @@ function GraceCreativeStudio() {
                   9 ad concepts for 4 brands
                 </span>
                 <div className="flex w-full flex-col items-start">
-                  <div className="flex w-full items-center justify-between border-b border-solid border-[#3b5c55] py-3">
-                    <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#f3ede2]">
-                      Lalo Bakery Solutions
-                    </span>
-                    <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
-                      3 ads
-                    </span>
-                  </div>
-                  <div className="flex w-full items-center justify-between border-b border-solid border-[#3b5c55] py-3">
-                    <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#f3ede2]">
-                      Beti Beauty Supply
-                    </span>
-                    <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
-                      3 ads
-                    </span>
-                  </div>
-                  <div className="flex w-full items-center justify-between border-b border-solid border-[#3b5c55] py-3">
-                    <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#f3ede2]">
-                      Lalo Fixtec Ethiopia
-                    </span>
-                    <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
-                      2 ads
-                    </span>
-                  </div>
-                  <div className="flex w-full items-center justify-between py-3">
-                    <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#f3ede2]">
-                      Deluxe Properties
-                    </span>
-                    <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
-                      1 ad
-                    </span>
-                  </div>
+                  {[
+                    ["Lalo Bakery Solutions", "3 ads"],
+                    ["Beti Beauty Supply", "3 ads"],
+                    ["Lalo Fixtec Ethiopia", "2 ads"],
+                    ["Deluxe Properties", "1 ad"],
+                  ].map(([name, meta], idx, arr) => (
+                    <div
+                      key={name}
+                      className={`flex w-full items-center justify-between gap-3 py-3 ${
+                        idx < arr.length - 1
+                          ? "border-b border-solid border-[#3b5c55]"
+                          : ""
+                      }`}
+                    >
+                      <span className="font-['Poppins'] text-[14px] font-[600] leading-[22px] text-[#f3ede2]">
+                        {name}
+                      </span>
+                      <span className="shrink-0 whitespace-nowrap text-right font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
+                        {meta}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
               <div className="flex flex-col items-start gap-4 self-stretch rounded-2xl bg-[#244a43] px-7 py-7 transition-transform duration-300 hover:-translate-y-1">
@@ -809,38 +798,28 @@ function GraceCreativeStudio() {
                   Content plans that bring bookings
                 </span>
                 <div className="flex w-full flex-col items-start">
-                  <div className="flex w-full items-center justify-between border-b border-solid border-[#3b5c55] py-3">
-                    <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#f3ede2]">
-                      Abrsh Decor &amp; Event
-                    </span>
-                    <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
-                      @abrsh_decor
-                    </span>
-                  </div>
-                  <div className="flex w-full items-center justify-between border-b border-solid border-[#3b5c55] py-3">
-                    <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#f3ede2]">
-                      Kana Event &amp; Planning
-                    </span>
-                    <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
-                      Adama
-                    </span>
-                  </div>
-                  <div className="flex w-full items-center justify-between border-b border-solid border-[#3b5c55] py-3">
-                    <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#f3ede2]">
-                      Decor Content Marketing
-                    </span>
-                    <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
-                      30-day funnel
-                    </span>
-                  </div>
-                  <div className="flex w-full items-center justify-between py-3">
-                    <span className="font-['Poppins'] text-[15px] font-[600] leading-[22px] text-[#f3ede2]">
-                      Baltna Shop
-                    </span>
-                    <span className="font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
-                      Growth
-                    </span>
-                  </div>
+                  {[
+                    ["Abrsh Decor & Event", "@abrsh_decor"],
+                    ["Kana Event & Planning", "Adama"],
+                    ["Decor Content Marketing", "30-day funnel"],
+                    ["Baltna Shop", "Growth"],
+                  ].map(([name, meta], idx, arr) => (
+                    <div
+                      key={name}
+                      className={`flex w-full items-center justify-between gap-3 py-3 ${
+                        idx < arr.length - 1
+                          ? "border-b border-solid border-[#3b5c55]"
+                          : ""
+                      }`}
+                    >
+                      <span className="font-['Poppins'] text-[14px] font-[600] leading-[22px] text-[#f3ede2]">
+                        {name}
+                      </span>
+                      <span className="shrink-0 whitespace-nowrap text-right font-['Poppins'] text-[13px] font-[400] leading-[20px] text-[#e3c38e]">
+                        {meta}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -1231,6 +1210,68 @@ function GraceCreativeStudio() {
         >
           ↑
         </button>
+      )}
+
+      {selectedDesignIndex !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedDesignIndex(null)}
+        >
+          <div
+            className="animate-modal-pop relative flex w-full max-w-[900px] max-h-[90vh] flex-col gap-4 rounded-3xl bg-[#1a3530] p-5 shadow-2xl border border-[#3b5c55]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col">
+                <span className="font-['Poppins'] text-[16px] font-[700] text-[#f3ede2]">
+                  {GRAPHIC_DESIGNS[selectedDesignIndex].title}
+                </span>
+                <span className="font-['Poppins'] text-[13px] text-[#e3c38e]">
+                  {GRAPHIC_DESIGNS[selectedDesignIndex].subtitle}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous design"
+                  onClick={() =>
+                    setSelectedDesignIndex(
+                      (i) => (i - 1 + GRAPHIC_DESIGNS.length) % GRAPHIC_DESIGNS.length
+                    )
+                  }
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#244a43] text-[#f3ede2] hover:bg-[#3b5c55]"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next design"
+                  onClick={() =>
+                    setSelectedDesignIndex((i) => (i + 1) % GRAPHIC_DESIGNS.length)
+                  }
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#244a43] text-[#f3ede2] hover:bg-[#3b5c55]"
+                >
+                  →
+                </button>
+                <button
+                  type="button"
+                  aria-label="Close design preview"
+                  onClick={() => setSelectedDesignIndex(null)}
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e3c38e] text-[#1a3530] font-bold hover:bg-[#edd3a6]"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+            <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-[#132824] p-3">
+              <img
+                className="max-h-[72vh] w-auto max-w-full object-contain rounded-xl"
+                src={GRAPHIC_DESIGNS[selectedDesignIndex].src}
+                alt={`${GRAPHIC_DESIGNS[selectedDesignIndex].title} ${GRAPHIC_DESIGNS[selectedDesignIndex].subtitle}`}
+              />
+            </div>
+          </div>
+        </div>
       )}
 
       {reelOpen && (
